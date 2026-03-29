@@ -56,7 +56,6 @@ const elements = {
   resetView: document.getElementById("reset-view"),
   selectionTitle: document.getElementById("selection-title"),
   selectionCopy: document.getElementById("selection-copy"),
-  statusPill: document.getElementById("status-pill"),
   metricsGrid: document.getElementById("metrics-grid"),
   detailsHead: document.getElementById("details-head"),
   detailsTable: document.getElementById("details-table"),
@@ -142,9 +141,6 @@ function initializeMap() {
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap",
     }).addTo(map);
-    elements.statusPill.textContent = "Mapa pronto";
-  } else {
-    elements.statusPill.textContent = "Modo local sem tiles";
   }
 
   mountMarkers();

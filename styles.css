@@ -37,6 +37,7 @@ input {
 .map-card,
 .summary-card,
 .table-card {
+  width: 100%;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -110,11 +111,16 @@ input {
 
 .content {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) 390px;
+  grid-template-columns: minmax(0, 70%) minmax(320px, 30%);
+  grid-template-areas:
+    "map summary"
+    "table table";
+  align-items: start;
   gap: 16px;
 }
 
 .map-card {
+  grid-area: map;
   padding: 14px;
 }
 
@@ -147,16 +153,14 @@ input {
 }
 
 #map {
-  height: 720px;
+  height: 520px;
   border-radius: 12px;
   border: 1px solid var(--line);
   overflow: hidden;
 }
 
-.sidebar {
-  display: grid;
-  gap: 16px;
-}
+.summary-card { grid-area: summary; }
+.table-card { grid-area: table; }
 
 .summary-card,
 .table-card {
@@ -196,7 +200,7 @@ input {
 
 .table-wrap {
   overflow: auto;
-  max-height: 560px;
+  max-height: 42vh;
 }
 
 table {
@@ -243,10 +247,10 @@ th {
 @media (max-width: 1100px) {
   .content {
     grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "map"
+      "summary"
+      "table";
   }
 }
 
@@ -260,11 +264,7 @@ th {
     align-items: flex-start;
   }
 
-  .sidebar {
-    grid-template-columns: 1fr;
-  }
-
   #map {
-    height: 540px;
+    height: 420px;
   }
 }
